@@ -236,6 +236,9 @@ server.registerTool(
       openWorldHint: true,
     },
     inputSchema: {
+      company_domains: z.array(z.string()).optional().describe("Optional. A list of bare company domains, one per line, for example stripe.com. Each domain becomes its own row, so a list of 500 is one run and one start charge instead of 500. Per company fields above (name, handle, ids) apply only to the single Company Domain row, never to the list."),
+      transcriptLanguage: z.string().optional().describe("Optional language code for transcripts, for example \"es\" or \"de\". A video with a caption track in that language returns it, a human track before an automatic one. Empty (default): English first, as before."),
+      includeRecentVideos: z.enum(["false", "true"]).optional().describe("When \"true\", the channel row adds the 10 most recent videos with their views as YouTube rounds them and their relative publish time, from the channel's videos tab (one extra page per channel). Default is \"false\". Sent as a string for Clay compatibility."),
       company_domain: z.string()
         .optional()
         .describe("Bare company domain, for example shopify.com. Supply this or a handle. With a domain the actor runs full discovery; with a handle it skips straight to the fetch."),
@@ -260,11 +263,14 @@ server.registerTool(
       max_charge_usd: MAX_CHARGE_USD,
     },
   },
-  async ({ company_domain, company_name, handle, includeFollowerCounts, skipCache, includeTranscripts, transcriptVideoCount, max_charge_usd }) => {
+  async ({ company_domain, company_name, handle, includeFollowerCounts, skipCache, includeTranscripts, transcriptVideoCount, max_charge_usd, company_domains, transcriptLanguage, includeRecentVideos }) => {
     return runActor(
       "6hSpD3kd2s2IQ4VSs",
       "YouTube Channel Stats Extractor",
       compact({
+        company_domains,
+        transcriptLanguage,
+        includeRecentVideos,
         company_domain,
         company_name,
         handle,
