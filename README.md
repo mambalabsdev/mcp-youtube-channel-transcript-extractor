@@ -6,6 +6,8 @@
 
 MCP server for the Mamba Labs [YouTube Channel from Company Domain](https://apify.com/mambalabs/youtube-channel-transcript-extractor) actor on Apify.
 
+![YouTube Channel from Company Domain output sample](docs/screenshots/youtube-channel-transcript-extractor.png)
+
 The npm package and the registry entry keep the name `mcp-youtube-channel-transcript-extractor`, so existing installs keep working; the product is YouTube Channel Stats Extractor.
 
 Resolve a company domain or YouTube handle to the channel with subscriber count and channel metadata.
