@@ -238,7 +238,7 @@ server.registerTool(
     inputSchema: {
       company_domains: z.array(z.string()).optional().describe("Optional. A list of bare company domains, one per line, for example stripe.com. Each domain becomes its own row, so a list of 500 is one run and one start charge instead of 500. Per company fields above (name, handle, ids) apply only to the single Company Domain row, never to the list."),
       transcriptLanguage: z.string().optional().describe("Optional language code for transcripts, for example \"es\" or \"de\". A video with a caption track in that language returns it, a human track before an automatic one. Empty (default): English first, as before."),
-      includeRecentVideos: z.enum(["false", "true"]).optional().describe("When \"true\", the channel row adds the 10 most recent videos with their views as YouTube rounds them and their relative publish time, from the channel's videos tab (one extra page per channel). Default is \"false\". Sent as a string for Clay compatibility."),
+      includeRecentVideos: z.enum(["false", "true"]).optional().describe("When \"true\", the channel row adds the 10 most recent videos with their views as YouTube rounds them and their relative publish time, plus days_since_last_upload and uploads_last_30_days, from the channel's videos tab (one extra page per channel). Default is \"false\". Sent as a string for Clay compatibility."),
       company_domain: z.string()
         .optional()
         .describe("Bare company domain, for example shopify.com. Supply this or a handle. With a domain the actor runs full discovery; with a handle it skips straight to the fetch."),
